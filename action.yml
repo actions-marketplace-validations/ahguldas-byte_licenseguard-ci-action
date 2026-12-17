@@ -1,0 +1,48 @@
+name: 'LicenseGuard CI — PR Copyleft & License Compliance Blocker'
+description: 'Catch GPL, AGPL, SSPL & forbidden transitive package licenses in PRs under 1s with zero dependencies.'
+author: 'Ahmet Guldas'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Directory to scan relative to workspace root'
+    required: false
+    default: '.'
+  deny_licenses:
+    description: 'Comma-separated denied license prefixes (default: GPL,AGPL,SSPL,BUSL,CPAL)'
+    required: false
+    default: 'GPL,AGPL,SSPL,BUSL,CPAL'
+  allow_packages:
+    description: 'Pro: Comma-separated package names explicitly exempted from license policy'
+    required: false
+    default: ''
+  fail_on_violation:
+    description: 'Fail the workflow check when denied licenses are detected (true/false)'
+    required: false
+    default: 'true'
+  github_token:
+    description: 'Optional GITHUB_TOKEN to post/update a compliance summary comment on Pull Requests'
+    required: false
+    default: ''
+  license_key:
+    description: 'Optional LicenseGuard CI Team Pro ($19/mo Polar.sh) license key for private repos, allowlists & SBOM JSON'
+    required: false
+    default: ''
+  sbom_file:
+    description: 'Pro: Output path for lightweight SPDX-style JSON license inventory (e.g. licenses-sbom.json)'
+    required: false
+    default: ''
+
+outputs:
+  violations_count:
+    description: 'Number of packages violating the license policy'
+  packages_scanned:
+    description: 'Total number of packages inspected'
+  status:
+    description: 'pass or fail'
+
+runs:
+  using: 'node20'
+  main: 'src/index.js'
