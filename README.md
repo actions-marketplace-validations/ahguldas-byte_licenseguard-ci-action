@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ahguldas-byte/licenseguard-ci-action@v1.0.0
+      - uses: ahguldas-byte/licenseguard-ci-action@v1.0.1
         with:
           deny_licenses: 'GPL,AGPL,SSPL,BUSL,CPAL'
           github_token: ${{ secrets.GITHUB_TOKEN }}
